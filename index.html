@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحذير أمني - النظام</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+  }
+
+  body {
+    background-color: #000;
+    color: #0f0;
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+
+  /* شاشة البداية للضغط وتفعيل ملء الشاشة */
+  #start-screen {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  #start-btn {
+    background: #0f0;
+    color: #000;
+    border: none;
+    padding: 15px 35px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: inherit;
+    box-shadow: 0 0 15px #0f0;
+  }
+
+  /* حاوية الجمجمة والنص */
+  #hacked-container {
+    position: relative;
+    z-index: 10;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 25px;
+    border: 2px solid #0f0;
+    box-shadow: 0 0 25px #0f0;
+    max-width: 95vw;
+  }
+
+  pre#skull {
+    color: #0f0;
+    font-size: clamp(7px, 2vw, 13px);
+    line-height: 1.1;
+    direction: ltr;
+    text-shadow: 0 0 8px #0f0;
+    animation: glitch 1.5s infinite;
+  }
+
+  h1 {
+    margin-top: 20px;
+    font-size: clamp(22px, 5vw, 38px);
+    color: #0f0;
+    text-shadow: 0 0 10px #0f0;
+    animation: blink 1s infinite;
+  }
+
+  .unlock-box {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .unlock-box p {
+    font-size: 15px;
+    color: #0f0;
+  }
+
+  input#secret-input {
+    background: #000;
+    border: 1px solid #0f0;
+    color: #0f0;
+    padding: 10px 15px;
+    font-size: 18px;
+    text-align: center;
+    outline: none;
+    width: 240px;
+    font-family: inherit;
+    box-shadow: 0 0 8px rgba(0, 255, 0, 0.4);
+  }
+
+  button#unlock-btn {
+    background: #000;
+    border: 1px solid #0f0;
+    color: #0f0;
+    padding: 8px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+  }
+
+  button#unlock-btn:hover {
+    background: #0f0;
+    color: #000;
+  }
+
+  #status-msg {
+    color: #ff3333;
+    font-size: 14px;
+    height: 20px;
+  }
+
+  @keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0.4; }
+  }
+
+  @keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 1px); }
+    40% { transform: translate(2px, -1px); }
+    60% { transform: translate(-1px, -1px); }
+    80% { transform: translate(1px, 2px); }
+    100% { transform: translate(0); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- شاشة تمويهية في البداية عشان تفتح Fullscreen -->
+  <div id="start-screen">
+    <h2 style="color:#0f0;">جاري تحميل المحتوى...</h2>
+    <p style="color:#aaa; margin-top:10px;">اضغط للمتابعة وعرض الرسالة</p>
+    <button id="start-btn">متابعة</button>
+  </div>
+
+  <!-- خلفية الأكواد الخضراء -->
+  <canvas id="matrix"></canvas>
+
+  <!-- شاشة الجمجمة والاختراق -->
+  <div id="hacked-container">
+    <pre id="skull">
+                                                                      .                                                      .
+              .n                   .                 .                  n.
+        .   .dP                  dP                   9b                 9b.    .
+       4    qXb         .       dX                     Xb       .        dXp     t
+      dX.    9Xb      .dXb    __                         __    dXb.     dXP     .Xb
+      9XXb._       _.dXXXXb dXXXXbo.                 .odXXXXb dXXXXb._       _.dXXP
+       9XXXXXXXXXXXXXXXXXXXVXXXXXXXXOo.           .oOXXXXXXXXVXXXXXXXXXXXXXXXXXXXP
+        `9XXXXXXXXXXXXXXXXXXXXX'~   ~`OOO8b   d8OOO'~   ~`XXXXXXXXXXXXXXXXXXXXXP'
+          `9XXXXXXXXXXXP' `9XX'   DIE    `98v8P'  HUMAN   `XXP' `9XXXXXXXXXXXP'
+        ~~~~~~~       9X.          .db|db.          .XP       ~~~~~~~
+       )b.  .dbo.dP'`v'`9b.odb.  .dX(
+      ,dXXXXXXXXXXXb     dXXXXXXXXXXXb.
+      dXXXXXXXXXXXP'   .   `9XXXXXXXXXXXb
+      dXXXXXXXXXXXXb   d|b   dXXXXXXXXXXXXb
+      9XXb'   `XXXXXb.dX|Xb.dXXXXX'   `dXXP
+      `'      9XXXXXX(   )XXXXXXP      `'
+      XXXX X.`v'.X XXXX
+      XP^X'`b   d'`X^XX
+      X. 9  `   '  P )X
+      `b  `       '  d'
+      `             '
+    </pre>
+
+    <h1>مبروك لقد تم اختراقك</h1>
+
+    <div class="unlock-box">
+      <p>لإلغاء الاختراق والخروج، اكتب: <strong>انا اسف</strong></p>
+      <input type="text" id="secret-input" placeholder="اكتب هنا..." autocomplete="off">
+      <button id="unlock-btn">تأكيد</button>
+      <div id="status-msg"></div>
+    </div>
+  </div>
+
+<script>
+  const startScreen = document.getElementById('start-screen');
+  const startBtn = document.getElementById('start-btn');
+  const hackedContainer = document.getElementById('hacked-container');
+  const secretInput = document.getElementById('secret-input');
+  const unlockBtn = document.getElementById('unlock-btn');
+  const statusMsg = document.getElementById('status-msg');
+
+  const SECRET_PHRASE = "انا اسف";
+  let isLocked = false;
+
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*";
+  const fontSize = 16;
+  const columns = canvas.width / fontSize;
+  const drops = Array(Math.floor(columns)).fill(1);
+
+  function drawMatrix() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#0F0";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters.charAt(Math.floor(Math.random() * letters.length));
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+  }
+
+  function enterFullScreen() {
+    const elem = document.documentElement;
+    if (elem.requestFullscreen && !document.fullscreenElement) {
+      elem.requestFullscreen().catch(() => {});
+    }
+  }
+
+  let matrixInterval;
+
+  startBtn.addEventListener('click', () => {
+    enterFullScreen();
+
+    startScreen.style.display = 'none';
+    isLocked = true;
+    matrixInterval = setInterval(drawMatrix, 35);
+
+    history.pushState(null, null, location.href);
+    window.onpopstate = function () {
+      if (isLocked) {
+        history.go(1);
+      }
+    };
+
+    setTimeout(() => {
+      hackedContainer.style.display = 'flex';
+      secretInput.focus();
+    }, 3500);
+  });
+
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && isLocked) {
+      statusMsg.textContent = "اكتب الجملة المطلوبة لفك القفل.";
+      setTimeout(() => {
+        if (isLocked) enterFullScreen();
+      }, 100);
+    }
+  });
+
+  window.onbeforeunload = function() {
+    if (isLocked) {
+      return "النظام مقفل حالياً!";
+    }
+  };
+
+  function checkUnlock() {
+    const val = secretInput.value.trim();
+    if (val === SECRET_PHRASE || val === "أنا آسف" || val === "انا آسف") {
+      isLocked = false;
+      window.onbeforeunload = null;
+      window.onpopstate = null;
+      clearInterval(matrixInterval);
+      if (document.exitFullscreen && document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      document.body.innerHTML = `
+        <div style="color:#0f0; text-align:center; padding:20px; font-family:Tahoma, sans-serif;">
+          <h2>تم إلغاء القفل.</h2>
+        </div>
+      `;
+    } else {
+      statusMsg.textContent = "خطأ! اكتب الجملة المطلوبة.";
+      secretInput.value = "";
+    }
+  }
+
+  unlockBtn.addEventListener('click', checkUnlock);
+  secretInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') checkUnlock();
+  });
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+</body>
+</html>
